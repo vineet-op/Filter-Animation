@@ -1,13 +1,13 @@
 "use client";
 
-import { Email, getAllEmails } from "@/app/db/emails";
+import { getAllEmails } from "@/app/db/emails";
 import {
   Megaphone,
   MessageSquareText,
   ShoppingCart,
   UserRound,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion, MotionProps } from "motion/react";
 
 const categories = [
@@ -39,13 +39,11 @@ const categories = [
 
 export default function Home() {
   const allEmails = getAllEmails();
-  const [emails, setEmails] = useState<Email[]>(allEmails);
-
   const [activeCategory, setActiveCaegory] = useState("primary");
 
-  useEffect(() => {
-    setEmails(allEmails.filter((email) => email.category === activeCategory));
-  }, [activeCategory]);
+  const emails = allEmails.filter(
+    (email) => email.category === activeCategory,
+  );
 
   return (
     <div className="flex flex-col min-h-screen p-8 pb-20 gap-8 sm:p-20 font-[family-name:var(--font-geist-sans)] max-w-screen-sm mx-auto">
