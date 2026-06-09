@@ -71,7 +71,7 @@ export default function Home() {
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ opacity: 0, scale: 0.9, filter: "blur(8px)" }}
-          transition={{ type: "spring", bounce: 0, duration: 0.3 }}
+          transition={{ type: "spring", bounce: 0, duration: 0.5 }}
           className="divide-y-[1px]"
         >
           {emails.map((email) => (
